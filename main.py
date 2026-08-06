@@ -23,7 +23,7 @@ def main():
     AsteroidField.containers = (updatable,)
     Shot.containers = (updatable, drawable, shots)
 
-
+    score = 0
     clock = pygame.time.Clock()
     dt = 0.0
 
@@ -43,12 +43,14 @@ def main():
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game Over!")
+                print(f"Final Score: {score}")
                 sys.exit()
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
                     asteroid.split()
                     shot.kill()
+                    score += 1
 
 
         for event in pygame.event.get():
@@ -59,10 +61,7 @@ def main():
         dt = clock.tick(60) / 1000.0
 
 
-    print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
 
 if __name__ == "__main__":
     main()
